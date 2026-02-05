@@ -65,7 +65,8 @@ def deploy_node(server):
         status, out, err = run_remote_command(ssh, f"test -f {HY_BIN} && echo 'EXISTS'")
         if out != 'EXISTS':
             print(f"    [+] Installing Hysteria 2 on {ip}...")
-            run_remote_command(ssh, "export TERM=xterm; curl -fsSL https://github.com/missuo/Hysteria2/raw/main/hy2.sh | bash -s -- 1", timeout=300)
+            # Use official install script which is non-interactive by default
+            run_remote_command(ssh, "export TERM=xterm; curl -fsSL https://get.hy2.sh/ | bash", timeout=300)
             run_remote_command(ssh, "openssl req -x509 -nodes -newkey rsa:2048 -keyout /etc/hysteria/server.key -out /etc/hysteria/server.crt -subj '/CN=www.bing.com' -days 3650")
             run_remote_command(ssh, "chown -R hysteria:hysteria /etc/hysteria && chmod 600 /etc/hysteria/server.key")
 
